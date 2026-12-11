@@ -1,15 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Personal Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf4ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2874b8;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #216da8;
+        }
+    </style>
 </head>
+
 <body>
-     <link rel="stylesheet" href="style.css">
-    <h1><b>r</b>Gonzaga Princess Joy S.</h1>
-    <h2><b>I am a BSIT Student at Northeastern College</b></h2>
-    <h2><b>My hobbies is to binge watch anime.</b></h2>
-     <a href="home.html"><button>Homepage</button></a>
+
+    <div class="container">
+        <h1>Gonzaga Princess Joy S.</h1>
+
+        <h2>I am a BSIT Student at Northeastern College</h2>
+
+        <h2>My hobby is playing guitar.</h2>
+
+        <a href="home.html">
+            <button>Homepage</button>
+        </a>
+    </div>
+
 </body>
 </html>
