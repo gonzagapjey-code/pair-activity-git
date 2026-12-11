@@ -3,13 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Josephine Clar - Profile</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #eef3fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #2c4f80;
+            color: white;
+            padding: 25px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin: 5px 0 0;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 700px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px 30px;
+            border: 1px solid #b7c9e2;
+        }
+
+        h2 {
+            color: #2c4f80;
+            font-size: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+
+        .info p {
+            margin: 5px 0;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #2c4f80;
+            border: 1px solid #2c4f80;
+            text-decoration: none;
+            padding: 8px 16px;
+        }
+
+        .back:hover {
+            background-color: #2c4f80;
+            color: white;
+        }
+    </style>
 </head>
 <body>
-     <link rel="stylesheet" href="style.css">
-    <h1><b>Josephine S. Clar</b></h1>
-    <h2><b>I am a BSIT Student at Northeastern College</b></h2>
-    <h2><b>My hobbies is to binge watch anime.</b></h2>
-     <a href="home.html"><button>Homepage</button></a>
+
+    <header>
+        <h1>Josephine S. Clar</h1>
+        <p>BSIT Student</p>
+    </header>
+
+    <div class="container">
+        <h2>Basic Information</h2>
+        <div class="info">
+            <p><b>Full Name:</b> Josephine S. Clar</p>
+            <p><b>Course and Year:</b> Bachelor of Science in Information Technology - [Year Level]</p>
+            <p><b>School:</b> Northeastern College</p>
+        </div>
+
+        <h2>About Me</h2>
+        <p>
+            Hello! I am Josephine, a BSIT student at Northeastern College.
+            [Write 2-3 sentences about yourself here.]
+        </p>
+
+        <h2>Hobbies and Interests</h2>
+        <ul>
+            <li>Binge-watching anime</li>
+            <li>[Other hobby]</li>
+        </ul>
+
+        <h2>Skills and Technologies</h2>
+        <ul>
+            <li><b>C++</b> - Programming fundamentals and problem solving</li>
+            <li><b>C#</b> - Object-oriented programming</li>
+            <li><b>HTML and CSS</b> - Basic web page structure and styling</li>
+        </ul>
+
+        <a class="back" href="home.html">Back to Homepage</a>
+    </div>
+
 </body>
 </html>
