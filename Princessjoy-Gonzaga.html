@@ -3,13 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Princess Joy Gonzaga - Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf1f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #b03a6a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin: 5px 0 0;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 700px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px 30px;
+            border: 1px solid #e3b5c6;
+            border-radius: 6px;
+        }
+
+        h2 {
+            color: #b03a6a;
+            border-bottom: 1px solid #e3b5c6;
+            padding-bottom: 5px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 6px 15px 6px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #b03a6a;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+        }
+
+        .back:hover {
+            background-color: #8c2c54;
+        }
+    </style>
 </head>
 <body>
-     <link rel="stylesheet" href="style.css">
-    <h1><b></b>Gonzaga Princess Joy S.</h1>
-    <h2><b>I am a BSIT Student at Northeastern College</b></h2>
-    <h2><b>My hobbies is to binge watch anime.</b></h2>
-     <a href="home.html"><button>Homepage</button></a>
+
+    <header>
+        <h1>Princess Joy S. Gonzaga</h1>
+        <p>BSIT Student</p>
+    </header>
+
+    <div class="container">
+        <h2>Basic Information</h2>
+        <table>
+            <tr>
+                <td class="label">Full Name:</td>
+                <td>Princess Joy S. Gonzaga</td>
+            </tr>
+            <tr>
+                <td class="label">Course and Year:</td>
+                <td>Bachelor of Science in Information Technology - [Year Level]</td>
+            </tr>
+            <tr>
+                <td class="label">School:</td>
+                <td>Northeastern College</td>
+            </tr>
+        </table>
+
+        <h2>About Me</h2>
+        <p>
+            Hi! I am Princess Joy, a BSIT student at Northeastern College. I am interested in
+            Artificial Intelligence and automation. I started getting curious about AI when I
+            tried experimenting with Facebook automation, and since then I want to learn more
+            about how these systems work. My goal is to become an AI Engineer someday.
+        </p>
+
+        <h2>Hobbies and Interests</h2>
+        <ul>
+            <li>Watching anime</li>
+            <li>Artificial Intelligence</li>
+            <li>Machine Learning</li>
+            <li>Facebook Automation</li>
+        </ul>
+
+        <h2>Skills and Technologies</h2>
+        <ul>
+            <li><b>C++</b> - Programming fundamentals and problem solving</li>
+            <li><b>C#</b> - Object-oriented programming</li>
+            <li><b>HTML and CSS</b> - Basic web page structure and styling</li>
+        </ul>
+
+        <a class="back" href="home.html">Back to Homepage</a>
+    </div>
+
 </body>
 </html>
