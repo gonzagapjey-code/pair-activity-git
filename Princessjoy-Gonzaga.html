@@ -3,417 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Princess Joy Gonzaga | PJ.DEV</title>
-
-    <!-- Google Fonts: Patrick Hand (headings) + Nunito (body) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;700;800&display=swap">
-
+    <title>Princess Joy Gonzaga - Profile</title>
     <style>
-        /* ========== 1. COLORS AND BASICS ========== */
-        :root {
-            --blue: #cfe6fb;   --blue-dark: #2f64a3;
-            --pink: #ffd3df;   --pink-dark: #b8346d;
-            --yellow: #fff1b8;
-            --mint: #c9f0d8;
-            --lavender: #e2d6f7; --lavender-dark: #6a4fb3;
-            --paper: #fffaf2;
-            --ink: #3b3550;
-            --line: #a9cbee;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
         body {
-            font-family: "Nunito", Arial, sans-serif;
-            color: var(--ink);
-            background: var(--paper);
-            line-height: 1.6;
+            font-family: Arial, sans-serif;
+            background-color: #fdf1f5;
+            margin: 0;
+            padding: 0;
         }
 
-        .hand { font-family: "Patrick Hand", cursive; }
-
-        /* ========== 2. TOP NAVIGATION BAR ========== */
-        .topbar {
-            position: sticky; top: 0; z-index: 10;
-            display: flex; align-items: center; gap: 16px;
-            padding: 10px 20px;
-            background: var(--blue);
-            border-bottom: 3px dashed var(--line);
-        }
-        .logo { font-size: 30px; color: var(--pink-dark); text-decoration: none; }
-        .search {
-            flex: 1; max-width: 320px;
-            padding: 10px 16px;
-            border: 2px solid var(--line); border-radius: 999px;
-            font: 15px "Nunito", sans-serif;
-        }
-        .home-btn {
-            margin-left: auto;
-            padding: 10px 18px; min-height: 44px;
-            background: #fff; color: var(--blue-dark);
-            border: 2px solid var(--line); border-radius: 999px;
-            font-weight: 800; text-decoration: none;
-        }
-        .home-btn:hover { background: var(--yellow); }
-        .mini-avatar {
-            width: 44px; height: 44px;
-            border-radius: 50%; object-fit: cover;
-            border: 2px solid var(--pink-dark);
+        .container {
+            width: 80%;
+            max-width: 700px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #e3b5c6;
         }
 
-        .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+        .profile-pic {
+            display: block;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
 
-        /* ========== 3. COVER PHOTO ========== */
-        .cover {
-            position: relative;
-            aspect-ratio: 3 / 1; min-height: 240px;
-            overflow: hidden;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            padding: 20px 38% 60px 6%;   /* keeps text on the empty left side */
+        h1 {
             text-align: center;
-            background: linear-gradient(var(--blue), var(--pink));
-            border: 3px dashed var(--line); border-radius: 26px;
-        }
-        .cover img {
-            position: absolute; inset: 0;
-            width: 100%; height: 100%;
-            object-fit: cover; object-position: right center;
-        }
-        .cover h1, .cover p {
-            position: relative;
-            text-shadow: 0 2px 0 #fff, 0 0 14px #fff, 0 0 24px #fff;
-        }
-        .cover h1 { font-size: clamp(28px, 5vw, 58px); line-height: 1.1; color: var(--pink-dark); }
-        .cover p  { font-size: clamp(17px, 2.2vw, 24px); color: var(--blue-dark); }
-
-        /* ========== 4. PROFILE HEADER ========== */
-        .profile {
-            position: relative;
-            display: flex; align-items: flex-end; gap: 24px;
-            margin: -80px 0 0 32px;
-        }
-        .pfp {
-            flex: none;
-            width: 170px; height: 170px;
-            border-radius: 50%; object-fit: cover;
-            border: 6px solid #fff;
-            box-shadow: 0 0 0 4px var(--line);
-        }
-        .profile h2 { font-size: 42px; line-height: 1.1; }
-        .username { color: var(--blue-dark); font-weight: 800; }
-        .quote { font-size: 22px; color: var(--pink-dark); }
-
-        /* Chips (small rounded labels) */
-        .chip {
-            display: inline-block;
-            margin: 4px 4px 4px 0; padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 14px; font-weight: 700;
-            background: var(--yellow);
-        }
-        .c-pink { background: var(--pink); }
-        .c-blue { background: var(--blue); }
-        .c-mint { background: var(--mint); }
-        .c-lav  { background: var(--lavender); }
-        .c-yellow { background: var(--yellow); }
-
-        /* ========== 5. TABS (HTML + CSS ONLY) ========== */
-        /* Radio buttons are hidden; the labels act as the tab buttons */
-        .tabs input { position: absolute; opacity: 0; }
-
-        .tablist {
-            display: flex; flex-wrap: wrap; gap: 4px;
-            margin: 20px 0;
-            border-bottom: 2px dashed var(--lavender);
-        }
-        .tablist label {
-            min-height: 44px; padding: 12px 16px;
-            font-weight: 800; color: #5a5470;
-            border-bottom: 3px solid transparent;
-            cursor: pointer;
-        }
-        .tablist label:hover { color: var(--blue-dark); }
-
-        /* Highlight the active tab */
-        #tab-posts:checked ~ .tablist [for="tab-posts"],
-        #tab-about:checked ~ .tablist [for="tab-about"],
-        #tab-interests:checked ~ .tablist [for="tab-interests"],
-        #tab-projects:checked ~ .tablist [for="tab-projects"],
-        #tab-journey:checked ~ .tablist [for="tab-journey"] {
-            color: var(--blue-dark);
-            border-color: var(--blue-dark);
+            color: #b03a6a;
+            margin-bottom: 5px;
         }
 
-        /* Visible keyboard focus */
-        #tab-posts:focus-visible ~ .tablist [for="tab-posts"],
-        #tab-about:focus-visible ~ .tablist [for="tab-about"],
-        #tab-interests:focus-visible ~ .tablist [for="tab-interests"],
-        #tab-projects:focus-visible ~ .tablist [for="tab-projects"],
-        #tab-journey:focus-visible ~ .tablist [for="tab-journey"] {
-            outline: 3px solid var(--pink-dark);
-            border-radius: 8px;
+        .course {
+            text-align: center;
+            color: #555;
+            margin-top: 0;
         }
 
-        /* Show only the panel of the checked tab */
-        .panel { display: none; }
-        #tab-posts:checked ~ .columns .panel-posts,
-        #tab-about:checked ~ .columns .panel-about,
-        #tab-interests:checked ~ .columns .panel-interests,
-        #tab-projects:checked ~ .columns .panel-projects,
-        #tab-journey:checked ~ .columns .panel-journey { display: flex; }
-
-        /* ========== 6. TWO-COLUMN LAYOUT AND CARDS ========== */
-        .columns {
-            display: grid; grid-template-columns: 330px 1fr;
-            gap: 20px; align-items: start;
-        }
-        .sidebar, .panel { flex-direction: column; gap: 20px; }
-        .sidebar { display: flex; }
-
-        .card {
-            padding: 20px;
-            background: #fff;
-            border: 2.5px dashed var(--line); border-radius: 22px;
-        }
-        .card h3 { margin-bottom: 8px; font-size: 28px; }
-        .card h4 { margin: 10px 0 6px; font-size: 25px; line-height: 1.2; color: var(--pink-dark); }
-        .card p + p { margin-top: 8px; }
-        .facts { margin-top: 10px; list-style: none; }
-
-        /* Featured boxes (they open tabs too) */
-        .featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .featured label {
-            padding: 16px 6px;
-            border-radius: 14px;
-            font-size: 18px; line-height: 1.2; text-align: center;
-            cursor: pointer;
-        }
-        .featured label:hover { outline: 2px dashed var(--ink); }
-
-        /* Post header (avatar + name) */
-        .post-head { display: flex; align-items: center; gap: 10px; }
-        .post-head img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-        .meta { font-size: 13px; color: #615a75; }
-        .post-img { display: block; width: 100%; margin-top: 12px; border-radius: 16px; }
-
-        /* ========== 7. MY JOURNEY TIMELINE ========== */
-        .timeline {
-            margin-left: 10px; padding-left: 22px;
-            list-style: none;
-            border-left: 3px dashed var(--lavender-dark);
-        }
-        .timeline li { position: relative; margin-bottom: 18px; }
-        .timeline li::before {
-            content: "★";
-            position: absolute; left: -35px; top: 0;
-            font-size: 20px; color: var(--lavender-dark);
-            background: var(--paper);
+        h2 {
+            color: #b03a6a;
+            border-bottom: 1px solid #e3b5c6;
+            padding-bottom: 5px;
         }
 
-        /* ========== 8. FOOTER ========== */
-        .thanks { margin: 30px 0 10px; text-align: center; font-size: 26px; color: var(--pink-dark); }
+        ul {
+            line-height: 1.8;
+        }
 
-        /* ========== 9. RESPONSIVE (PHONES) ========== */
-        @media (max-width: 760px) {
-            .search { display: none; }
-            .cover { aspect-ratio: auto; min-height: 260px; padding: 24px 16px 90px; }
-            .cover img { object-position: 85% center; }
-            .profile { flex-direction: column; align-items: center; margin: -70px 0 0; text-align: center; }
-            .columns { grid-template-columns: 1fr; }
+        a {
+            color: #b03a6a;
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR ===== -->
-    <nav class="topbar">
-        <a class="logo hand" href="#">PJ.DEV ✦</a>
-        <input class="search" type="search" placeholder="Search PJ.DEV" aria-label="Search">
-        <a class="home-btn" href="home.html">Homepage</a>
-        <img class="mini-avatar" src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="PJ avatar">
-    </nav>
+    <div class="container">
+        <img class="profile-pic" src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="Princess Joy's profile picture">
 
-    <div class="wrap">
+        <h1>Princess Joy S. Gonzaga</h1>
+        <p class="course">Bachelor of Science in Information Technology - [Year Level]</p>
 
-        <!-- ===== COVER PHOTO ===== -->
-        <header class="cover">
-            <img src="Pastel_Rainbow_Coding_Adventure.png" alt="">
-            <h1 class="hand">CREATE. EXPLORE. INNOVATE.</h1>
-            <p class="hand">Curious by Nature. Driven by Intelligence.</p>
-        </header>
+        <h2>About Me</h2>
+        <p>
+            Hi! I am Princess Joy, a BSIT student at Northeastern College. I am interested in
+            Artificial Intelligence and automation. I started getting curious about AI when I
+            tried experimenting with Facebook automation, and since then I want to learn more
+            about how these systems work. My goal is to become an AI Engineer someday.
+        </p>
 
-        <!-- ===== PROFILE HEADER ===== -->
-        <section class="profile">
-            <img class="pfp" src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="Princess Joy chibi profile picture">
-            <div>
-                <h2 class="hand">Princess Joy Gonzaga</h2>
-                <p class="username">@pj.dev</p>
-                <span class="chip">BSIT Student ✦ AI Enthusiast ✦ Aspiring AI Engineer</span>
-                <p class="quote hand">“Turning Ideas into Intelligent Solutions.”</p>
-            </div>
-        </section>
+        <h2>Hobbies and Interests</h2>
+        <ul>
+            <li>Watching anime</li>
+            <li>Artificial Intelligence</li>
+            <li>Machine Learning</li>
+            <li>Facebook Automation</li>
+        </ul>
 
-        <!-- ===== TABS ===== -->
-        <div class="tabs">
-            <!-- Hidden radio buttons: one per tab -->
-            <input type="radio" name="tab" id="tab-posts" checked>
-            <input type="radio" name="tab" id="tab-about">
-            <input type="radio" name="tab" id="tab-interests">
-            <input type="radio" name="tab" id="tab-projects">
-            <input type="radio" name="tab" id="tab-journey">
+        <h2>Skills / Technologies</h2>
+        <ul>
+            <li>HTML and CSS</li>
+            <li>Python</li>
+            <li>C++</li>
+            <li>C#</li>
+            <li>Git and GitHub</li>
+        </ul>
 
-            <!-- Tab buttons -->
-            <div class="tablist">
-                <label for="tab-posts">Posts</label>
-                <label for="tab-about">About</label>
-                <label for="tab-interests">Interests</label>
-                <label for="tab-projects">Projects</label>
-                <label for="tab-journey">My Journey</label>
-            </div>
-
-            <div class="columns">
-
-                <!-- ===== LEFT SIDEBAR ===== -->
-                <aside class="sidebar">
-                    <section class="card">
-                        <h3 class="hand">Intro 💗</h3>
-                        <p>Hey there! I’m Princess Joy! 👋</p>
-                        <p>An IT student who loves exploring Artificial Intelligence, technology, creativity, and automation.</p>
-                        <p><strong>Always curious. Always learning. Always creating.</strong></p>
-                        <ul class="facts">
-                            <li>📍 Philippines</li>
-                            <li>🎓 BSIT Student at Northeastern College</li>
-                            <li>🤖 AI Enthusiast</li>
-                            <li>🚀 Aspiring AI Engineer</li>
-                            <li>🎨 Creative Developer</li>
-                        </ul>
-                    </section>
-
-                    <section class="card">
-                        <h3 class="hand">Featured ⭐</h3>
-                        <div class="featured hand">
-                            <label for="tab-journey" class="c-lav">My AI Journey</label>
-                            <label for="tab-interests" class="c-mint">Automation Experiments</label>
-                            <label for="tab-projects" class="c-pink">My Coding Projects</label>
-                        </div>
-                    </section>
-                </aside>
-
-                <!-- ===== RIGHT CONTENT (changes with the tab) ===== -->
-                <main>
-
-                    <!-- POSTS -->
-                    <div class="panel panel-posts">
-                        <article class="card">
-                            <div class="post-head">
-                                <img src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="">
-                                <div><strong>Princess Joy Gonzaga</strong><div class="meta">@pj.dev · Just now</div></div>
-                            </div>
-                            <h4 class="hand">Hello, World! Welcome to my little corner of the internet! 🌷</h4>
-                            <p>I’m Princess Joy, an IT student with a growing passion for Artificial Intelligence and technology. I enjoy discovering new things, experimenting with ideas, and learning how technology can create endless possibilities.</p>
-                            <img class="post-img" src="Pastel_Rainbow_Coding_Adventure.png" alt="Doodle of Princess Joy coding under a rainbow">
-                        </article>
-
-                        <article class="card">
-                            <div class="post-head">
-                                <img src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="">
-                                <div><strong>Princess Joy Gonzaga</strong><div class="meta">@pj.dev · 2h</div></div>
-                            </div>
-                            <h4 class="hand">How my curiosity turned into a passion for AI. 🤖</h4>
-                            <p>One of the things that fueled my passion for Artificial Intelligence even more was experimenting with Facebook automation.</p>
-                            <p>The more I experiment, the more I want to learn. Read the full story in <label for="tab-journey" style="cursor:pointer;color:var(--blue-dark);font-weight:800;text-decoration:underline">My Journey</label>.</p>
-                        </article>
-
-                        <article class="card">
-                            <div class="post-head">
-                                <img src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="">
-                                <div><strong>Princess Joy Gonzaga</strong><div class="meta">@pj.dev · 1w</div></div>
-                            </div>
-                            <h4 class="hand">Growing one experiment at a time. 🌱</h4>
-                            <span class="chip c-mint">Python</span>
-                            <span class="chip c-mint">AI Fundamentals</span>
-                            <span class="chip c-mint">Machine Learning</span>
-                            <span class="chip c-mint">C++</span>
-                            <span class="chip c-mint">C#</span>
-                            <span class="chip c-mint">Web Development</span>
-                            <span class="chip c-mint">Automation</span>
-                        </article>
-                    </div>
-
-                    <!-- ABOUT -->
-                    <div class="panel panel-about">
-                        <section class="card">
-                            <h3 class="hand">About me 🌷</h3>
-                            <p>I’m Princess Joy S. Gonzaga, a BSIT student at Northeastern College. I love exploring Artificial Intelligence, technology, creativity, and automation.</p>
-                            <p>When I’m not coding, I love binge-watching anime. 🍿</p>
-                            <ul class="facts">
-                                <li>🎓 <strong>Course:</strong> BS Information Technology</li>
-                                <li>🏫 <strong>School:</strong> Northeastern College</li>
-                                <li>📍 <strong>Location:</strong> Philippines</li>
-                                <li>🎯 <strong>Goal:</strong> Become an AI Engineer</li>
-                            </ul>
-                        </section>
-                    </div>
-
-                    <!-- INTERESTS -->
-                    <div class="panel panel-interests">
-                        <section class="card">
-                            <h3 class="hand">Things that make me curious ✨</h3>
-                            <span class="chip c-blue">Artificial Intelligence</span>
-                            <span class="chip c-pink">Machine Learning</span>
-                            <span class="chip c-yellow">Facebook Automation</span>
-                            <span class="chip c-mint">Software Development</span>
-                            <span class="chip c-lav">Creative Technology</span>
-                            <span class="chip c-blue">Intelligent Applications</span>
-                        </section>
-                        <section class="card">
-                            <h3 class="hand">Currently learning 🌱</h3>
-                            <span class="chip c-mint">Python</span>
-                            <span class="chip c-mint">AI Fundamentals</span>
-                            <span class="chip c-mint">Machine Learning</span>
-                            <span class="chip c-mint">C++</span>
-                            <span class="chip c-mint">C#</span>
-                            <span class="chip c-mint">Web Development</span>
-                            <span class="chip c-mint">Automation</span>
-                        </section>
-                    </div>
-
-                    <!-- PROJECTS -->
-                    <div class="panel panel-projects">
-                        <article class="card c-yellow">
-                            <h4 class="hand">Academic Enrollment System 💻</h4>
-                            <p>A system for managing student enrollment records.</p>
-                        </article>
-                        <article class="card c-pink">
-                            <h4 class="hand">PJ.DEV Personal Portfolio 🌷</h4>
-                            <p>This page! A Facebook-inspired profile made with HTML and CSS for our GitHub pair activity.</p>
-                        </article>
-                        <article class="card c-blue">
-                            <h4 class="hand">More programming projects ✨</h4>
-                            <p>Other programming and web development projects I’m working on.</p>
-                        </article>
-                    </div>
-
-                    <!-- MY JOURNEY -->
-                    <div class="panel panel-journey">
-                        <section class="card">
-                            <h3 class="hand">How my curiosity turned into a passion for AI 🤖</h3>
-                            <ol class="timeline">
-                                <li><strong>Starting BSIT</strong><br>I entered IT curious about how technology works.</li>
-                                <li><strong>Experimenting with Facebook automation</strong><br>I saw how technology can turn creative ideas into intelligent systems.</li>
-                                <li><strong>Looking behind the scenes</strong><br>I got curious about how AI and automated systems work, and how to build smarter solutions.</li>
-                                <li><strong>Learning more every day</strong><br>The more I experiment, the more I want to learn. 🌱</li>
-                            </ol>
-                        </section>
-                    </div>
-
-                </main>
-            </div>
-        </div>
-
-        <!-- ===== FOOTER ===== -->
-        <p class="thanks hand">🌷 Thank you for visiting! 💗</p>
-
+        <p><a href="home.html">Back to Homepage</a></p>
     </div>
 
 </body>
