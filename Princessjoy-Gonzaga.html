@@ -8,37 +8,34 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #fdf1f5;
+            color: #333;
             margin: 0;
             padding: 0;
         }
 
+        header {
+            background-color: #b03a6a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin: 5px 0 0;
+        }
+
         .container {
-            width: 80%;
+            width: 85%;
             max-width: 700px;
             margin: 30px auto;
             background-color: white;
-            padding: 25px;
+            padding: 25px 30px;
             border: 1px solid #e3b5c6;
-        }
-
-        .profile-pic {
-            display: block;
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin: 0 auto;
-        }
-
-        h1 {
-            text-align: center;
-            color: #b03a6a;
-            margin-bottom: 5px;
-        }
-
-        .course {
-            text-align: center;
-            color: #555;
-            margin-top: 0;
+            border-radius: 6px;
         }
 
         h2 {
@@ -47,22 +44,64 @@
             padding-bottom: 5px;
         }
 
+        p {
+            line-height: 1.6;
+        }
+
         ul {
             line-height: 1.8;
         }
 
-        a {
-            color: #b03a6a;
+        table {
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 6px 15px 6px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #b03a6a;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+        }
+
+        .back:hover {
+            background-color: #8c2c54;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <img class="profile-pic" src="Cute_Crayon_Avatar_with_Playful_Doodles.png" alt="Princess Joy's profile picture">
-
+    <header>
         <h1>Princess Joy S. Gonzaga</h1>
-        <p class="course">Bachelor of Science in Information Technology - [Year Level]</p>
+        <p>BSIT Student</p>
+    </header>
+
+    <div class="container">
+        <h2>Basic Information</h2>
+        <table>
+            <tr>
+                <td class="label">Full Name:</td>
+                <td>Princess Joy S. Gonzaga</td>
+            </tr>
+            <tr>
+                <td class="label">Course and Year:</td>
+                <td>Bachelor of Science in Information Technology - [Year Level]</td>
+            </tr>
+            <tr>
+                <td class="label">School:</td>
+                <td>Northeastern College</td>
+            </tr>
+        </table>
 
         <h2>About Me</h2>
         <p>
@@ -80,16 +119,14 @@
             <li>Facebook Automation</li>
         </ul>
 
-        <h2>Skills / Technologies</h2>
+        <h2>Skills and Technologies</h2>
         <ul>
-            <li>HTML and CSS</li>
-            <li>Python</li>
-            <li>C++</li>
-            <li>C#</li>
-            <li>Git and GitHub</li>
+            <li><b>C++</b> - Programming fundamentals and problem solving</li>
+            <li><b>C#</b> - Object-oriented programming</li>
+            <li><b>HTML and CSS</b> - Basic web page structure and styling</li>
         </ul>
 
-        <p><a href="home.html">Back to Homepage</a></p>
+        <a class="back" href="home.html">Back to Homepage</a>
     </div>
 
 </body>
